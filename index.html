@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panduan Detail Audit, Riset & Setup untuk Pemula Ads Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Fredoka','system-ui','sans-serif'] },
+      colors: {
+        brand: { 50:'#eef2ff', 100:'#e0e7ff', 500:'#6366f1', 600:'#4f46e5', 700:'#4338ca' },
+        accent: { 500:'#d97706', 600:'#b45309' },
+        sukses:'#059669', bahaya:'#dc2626', peringatan:'#d97706',
+        latar:'#faf9f4', kartu:'#ffffff', teks:'#0f172a', redup:'#64748b', garis:'rgba(15,23,42,.08)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#faf9f4;--card:#ffffff;--text:#0f172a;--muted:#64748b;
+    --accent:#6366f1;--accent-soft:rgba(99,102,241,.14);
+    --accent2:#d97706;--accent2-soft:rgba(217,119,6,.14);
+    --border:rgba(15,23,42,.08);--danger:#dc2626;--success:#059669
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Fredoka',sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+  .num-badge{width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:18px}
+  .phase-card{border:1px solid var(--border);background:var(--card);border-radius:18px;transition:all .2s ease}
+  .phase-card:hover{box-shadow:0 10px 30px rgba(99,102,241,.1)}
+  .tool-box{background:#f0fdf4;border-left:4px solid var(--success);padding:14px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+  .tool-box strong{color:var(--success)}
+  .step-box{background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+  .warning-box{background:#fef2f2;border-left:4px solid var(--danger);padding:14px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+  .example-box{background:#fffbeb;border-left:4px solid var(--accent2);padding:14px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.03em}
+  .tbl{width:100%;font-size:14px;border-collapse:collapse}
+  .tbl th,.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+  .tbl th{background:var(--accent-soft);color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--accent-soft)}
+  .timeline-item{position:relative;margin-bottom:22px}
+  .timeline-item::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+  details > summary{list-style:none;cursor:pointer}
+  details > summary::-webkit-details-marker{display:none}
+  details.sheet-card summary{padding:16px 18px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  details.sheet-card summary::after{content:"+";font-size:22px;color:var(--accent);font-weight:400;transition:transform .2s}
+  details[open].sheet-card summary::after{content:"−";transform:rotate(180deg)}
+  .sheet-body{padding:0 18px 18px;border-top:1px solid var(--border);padding-top:14px}
+  .code-inline{background:#1e1e2e;color:#cdd6f4;padding:2px 8px;border-radius:6px;font-family:monospace;font-size:13px}
+  .screenshot-hint{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:12px;padding:20px;text-align:center;color:#64748b;font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN OVERLAY -->
+<div id="login-overlay" class="fixed inset-0 z-50 flex items-center justify-center" style="background:var(--bg); display: flex;">
+  <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-md w-full mx-4 border text-center" style="border-color:var(--border)">
+    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 text-3xl shadow-inner" style="background:var(--accent-soft);color:var(--accent)">
+      🔒
+    </div>
+    <h2 class="text-2xl font-bold mb-2">Akses Terkunci</h2>
+    <p class="text-redup text-sm mb-6">Masukkan 6 digit password khusus untuk membaca handbook ini.</p>
+    
+    <input type="text" id="password-input" maxlength="6" class="w-full text-center text-3xl tracking-[0.3em] font-mono p-4 border-2 rounded-xl focus:outline-none uppercase mb-2 transition-all" style="border-color:var(--border)" placeholder="••••••" autocomplete="off">
+    <p id="error-msg" class="text-sm font-medium mb-4" style="color:var(--danger); display:none;">❌ Password salah atau tidak ditemukan.</p>
+    
+    <button onclick="checkPassword()" class="w-full text-white font-bold py-4 px-4 rounded-xl transition-transform hover:scale-[1.02] active:scale-[0.98] shadow-lg mt-2" style="background:var(--accent)">
+      Buka Handbook
+    </button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT WRAPPER -->
+<div id="main-content" style="display: none;">
+
+<!-- HERO -->
+<section class="max-w-5xl mx-auto px-4 pt-16 pb-10">
+  <div class="flex items-center gap-3 mb-4">
+    <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#d97706);display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px">🔍</div>
+    <div>
+      <p class="text-xs uppercase tracking-[0.2em] text-redup mb-1">PANDUAN SUPER DETAIL · UNTUK PEMULA</p>
+      <h1 class="text-3xl md:text-4xl font-bold leading-tight">Audit, Riset & Setup Langkah demi Langkah<br><span style="background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent">Sampai Tahu Klik Tombol yang Mana</span></h1>
+    </div>
+  </div>
+  <p class="text-redup text-base max-w-3xl" style="line-height:1.8">
+    Bagian ini dibuat khusus untuk kamu yang <strong>baru pertama kali berkecimpung</strong>. Tidak ada istilah yang tidak dijelaskan.
+    Setiap langkah disebutkan: <strong>tools apa yang dibuka, tombol mana yang diklik, angka apa yang dilihat, dan artinya apa</strong>.
+    Setelah baca ini, kamu bisa langsung praktek besok pagi tanpa bingung lagi.
+  </p>
+</section>
+
+<!-- BAGIAN 1 : AUDIT AKUN LAMA -->
+<section class="max-w-5xl mx-auto px-4 py-10">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="num-badge">1</div>
+    <h2 class="text-2xl font-bold">Bagian A · Audit Akun Iklan Lama</h2>
+  </div>
+  <p class="text-redup mb-6 text-sm">
+    Tujuan audit: <strong>kita tidak mengulangi kesalahan yang sama seperti orang sebelum kita</strong>.
+    Kita cari tahu: apa yang sudah dicoba, apa yang berhasil, apa yang gagal total, dan dimana letak kebocoran uangnya.
+  </p>
+
+  <div class="phase-card p-6 mb-6">
+    <h3 class="text-lg font-bold mb-4">🛠️ Tools yang Dibutuhkan untuk Audit</h3>
+    <div class="grid md:grid-cols-2 gap-4 text-sm">
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">1. Meta Ads Manager</p>
+        <p class="text-redup">Akses utama semua data iklan. Klien harus menjadikan kamu <strong>Admin atau Partner</strong>.</p>
+      </div>
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">2. Meta Pixel Helper</p>
+        <p class="text-redup">Ekstensi Chrome GRATIS. Untuk cek apakah Pixel terpasang benar di website.</p>
+      </div>
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">3. Google Analytics (GA4)</p>
+        <p class="text-redup">Cek data dari sisi website: orang dari mana, tinggal berapa lama, mana yang beli.</p>
+      </div>
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">4. Excel / Spreadsheet</p>
+        <p class="text-redup">Catat semua temuan audit. Jangan cuma diingat di kepala.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="text-xl font-bold mb-4">📝 Langkah demi Langkah Audit</h3>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 1: Cek Struktur Akun — Rapi atau Berantakan?</p>
+      <div class="tool-box">
+        <strong>Tools:</strong> Meta Ads Manager
+      </div>
+      <p class="text-sm"><strong>Cara cek:</strong></p>
+      <ol class="list-decimal pl-5 text-sm space-y-1">
+        <li>Buka <span class="code-inline">business.facebook.com</span> → pilih akun iklan klien</li>
+        <li>Lihat menu sebelah kiri: ada berapa <strong>Kampanye (Campaign)</strong> aktif?</li>
+        <li>Klik satu kampanye → lihat ada berapa <strong>Ad Set</strong>?</li>
+        <li>Klik satu Ad Set → lihat ada berapa <strong>Iklan (Ad)</strong>?</li>
+      </ol>
+      <div class="example-box mt-3">
+        <p class="font-bold text-sm" style="color:#92400e">📌 CONTOH PEMBACAAN:</p>
+        <p class="text-sm">
+          ❌ <strong>Berantakan:</strong> 15 kampanye aktif semuanya nama "Coba 1", "Coba 2", "Test baru", tidak jelas tujuannya.
+          Setiap Ad Set cuma ada 1 iklan. Struktur seperti ini sulit dianalisa dan uangnya biasanya bocor kemana-mana.
+          <br><br>
+          ✅ <strong>Rapi:</strong> Kampanye ada nama jelas seperti <code>[PROSPEK] Skincare Remaja · Minat Pesaing</code>,
+          <code>[RETARGET] View 7 hari</code>. Setiap Ad Set ada 3–5 iklan yang diuji.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 2: Cek Objective — Salah Perintah dari Awal?</p>
+      <div class="tool-box"><strong>Tools:</strong> Meta Ads Manager</div>
+      <p class="text-sm"><strong>Cara cek:</strong></p>
+      <ol class="list-decimal pl-5 text-sm space-y-1">
+        <li>Di daftar kampanye, lihat kolom <strong>"Objective"</strong></li>
+        <li>Catat: objective apa yang paling banyak dipakai?</li>
+      </ol>
+      <div class="warning-box mt-3">
+        <p class="font-bold text-sm text-red-700">⚠️ PENEMUAN PALING SERING:</p>
+        <p class="text-sm">
+          Klien yang mau <strong>JUALAN</strong> tapi pilih objective <strong>TRAFFIC</strong> atau <strong>REACH</strong>.
+          Ini kesalahan FATAL. Kamu menyuruh algoritma cari orang yang doyan klik / doyan lihat, bukan orang yang doyan BELI.
+          <strong>Untuk jualan, objective yang benar adalah SALES atau CONVERSIONS.</strong>
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 3: Cek Data Performa Historis — Polanya Apa?</p>
+      <div class="tool-box"><strong>Tools:</strong> Meta Ads Manager + Excel</div>
+      <p class="text-sm"><strong>Cara cek:</strong></p>
+      <ol class="list-decimal pl-5 text-sm space-y-1">
+        <li>Di Ads Manager, ubah rentang waktu menjadi <strong>30 hari terakhir</strong></li>
+        <li>Klik tombol <strong>"Columns"</strong> → pilih <strong>"Performance & Clicks"</strong></li>
+        <li>Catat angka-angka ini ke Excel: <strong>Amount Spent (Budget keluar), Reach, Impressions, Clicks, CTR (Link Click-Through Rate), CPC (Cost Per Link Click), Purchases, ROAS (Return on Ad Spend), CPA (Cost Per Purchase)</strong></li>
+        <li>Urutkan dari yang paling banyak menghabiskan budget</li>
+      </ol>
+      <div class="example-box mt-3">
+        <p class="font-bold text-sm" style="color:#92400e">📌 CARA MEMBACA ANGKA:</p>
+        <ul class="text-sm space-y-1">
+          <li>• <strong>CTR di bawah 1%</strong> = kreatif iklan tidak menarik, orang gak mau berhenti scroll</li>
+          <li>• <strong>CPC mahal + CTR rendah</strong> = orang tidak suka iklanmu, Meta jadi membebankan biaya lebih mahal</li>
+          <li>• <strong>Banyak klik tapi 0 pembelian</strong> = masalahnya ada di luar iklan (harga, landing page, CS)</li>
+          <li>• <strong>ROAS stabil di angka tertentu selama 2 minggu</strong> = itu adalah "baseline" performa akun tersebut. Kamu harus bisa mengalahkan angka ini.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 4: Cek Tracking Pixel — Data yang Kita Lihat Benar atau Palsu?</p>
+      <div class="tool-box"><strong>Tools:</strong> Meta Pixel Helper (ekstensi Chrome)</div>
+      <p class="text-sm"><strong>Cara cek:</strong></p>
+      <ol class="list-decimal pl-5 text-sm space-y-1">
+        <li>Install ekstensi <strong>"Meta Pixel Helper"</strong> di Chrome (gratis)</li>
+        <li>Buka website klien</li>
+        <li>Klik ikon Pixel Helper di pojok kanan atas Chrome</li>
+      </ol>
+      <div class="example-box mt-3">
+        <p class="font-bold text-sm" style="color:#92400e">📌 HASIL YANG BAGUS:</p>
+        <p class="text-sm">
+          Muncul tanda centang hijau, tertulis <strong>"Pixel ID: XXXXXXX"</strong>, dan ada event <strong>PageView</strong> yang tercatat.
+          Coba klik tombol "Beli" atau "Tambah ke Keranjang", cek lagi Pixel Helper — seharusnya muncul event <strong>AddToCart</strong> atau <strong>Purchase</strong>.
+        </p>
+        <div class="warning-box mt-2">
+          <p class="text-sm">
+            ❌ <strong>YANG BERBAHAYA:</strong> Tidak ada Pixel sama sekali, atau Pixelnya error warna merah, atau event <strong>Purchase</strong> tidak pernah tercatat meskipun sudah ada yang beli.
+            Kalau ini terjadi, <strong>SEMUA data ROAS yang kamu lihat di Ads Manager itu PALSU / TIDAK AKURAT</strong>.
+            Kamu harus memperbaiki tracking DULU sebelum buat iklan baru.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 5: Cek Penempatan Iklan — Uang Bocor di Tempat yang Tidak Hasil?</p>
+      <div class="tool-box"><strong>Tools:</strong> Meta Ads Manager</div>
+      <p class="text-sm"><strong>Cara cek:</strong></p>
+      <ol class="list-decimal pl-5 text-sm space-y-1">
+        <li>Buka satu Ad Set yang menghabiskan banyak budget</li>
+        <li>Klik tab <strong>"Placement"</strong></li>
+        <li>Lihat: penempatan mana yang paling banyak menghabiskan uang?</li>
+      </ol>
+      <div class="example-box mt-3">
+        <p class="font-bold text-sm" style="color:#92400e">📌 PENEMUAN UMUM:</p>
+        <p class="text-sm">
+          Seringkali 40–60% budget habis di <strong>Audience Network</strong> atau <strong>Reels pendek</strong>,
+          tapi di tempat itu <strong>0 pembelian</strong>. Orang di Audience Network biasanya lagi main game / baca berita,
+          tidak dalam mode belanja. Ini adalah <strong>kebocoran uang nomor satu</strong> di banyak akun pemula.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-card p-6 mt-8">
+    <h3 class="text-lg font-bold mb-3">📋 Template Catatan Hasil Audit (Siap Copy)</h3>
+    <div class="bg-slate-50 rounded-lg p-4 text-sm font-mono leading-7">
+      HASIL AUDIT AKUN KLIEN: [Nama Klien]<br>
+      Tanggal: [Tanggal]<br>
+      <br>
+      1. STRUKTUR AKUN: [Rapi / Berantakan]<br>
+      2. OBJECTIVE YANG DIGUNAKAN: [Sebutkan, apakah sudah benar?]<br>
+      3. PERFORMA 30 HARI TERAKHIR:<br>
+      &nbsp;&nbsp;&nbsp;• Total Budget: Rp [X]<br>
+      &nbsp;&nbsp;&nbsp;• Total Omzet: Rp [Y]<br>
+      &nbsp;&nbsp;&nbsp;• ROAS rata-rata: [Z]x<br>
+      &nbsp;&nbsp;&nbsp;• CTR rata-rata: [A]%<br>
+      &nbsp;&nbsp;&nbsp;• CPA rata-rata: Rp [B]<br>
+      4. TRACKING PIXEL: [Sehat / Ada masalah, sebutkan]<br>
+      5. KREATIF TERBAIK: [Jelaskan bentuk & angnya]<br>
+      6. KREATIF TERBURUK: [Jelaskan]<br>
+      7. PENEMPATAN YANG BOCOR: [Sebutkan]<br>
+      8. 3 TEMUAN UTAMA:<br>
+      &nbsp;&nbsp;&nbsp;a. [Temuan 1]<br>
+      &nbsp;&nbsp;&nbsp;b. [Temuan 2]<br>
+      &nbsp;&nbsp;&nbsp;c. [Temuan 3]<br>
+      9. REKOMENDASI AWAL SAYA:<br>
+      &nbsp;&nbsp;&nbsp;a. [Langkah 1]<br>
+      &nbsp;&nbsp;&nbsp;b. [Langkah 2]<br>
+      &nbsp;&nbsp;&nbsp;c. [Langkah 3]
+    </div>
+  </div>
+</section>
+
+<!-- BAGIAN 2 : RISET PESAING & PASAR -->
+<section class="bg-white border-y border-[color:var(--border)] py-16">
+<div class="max-w-5xl mx-auto px-4">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="num-badge">2</div>
+    <h2 class="text-2xl font-bold">Bagian B · Riset Pesaing & Pasar Mendalam</h2>
+  </div>
+  <p class="text-redup mb-6 text-sm">
+    Tujuan riset: <strong>kita tidak menebak-nebak apa yang diinginkan pasar</strong>. Kita lihat apa yang sudah terbukti berhasil untuk orang lain,
+    lalu kita buat versi yang LEBIH BAGUS. Ini menghemat ribuan rupiah uang uji coba.
+  </p>
+
+  <div class="phase-card p-6 mb-6">
+    <h3 class="text-lg font-bold mb-4">🛠️ Tools yang Dibutuhkan untuk Riset</h3>
+    <div class="grid md:grid-cols-2 gap-4 text-sm">
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">1. Meta Ad Library</p>
+        <p class="text-redup">Tambang emas utama. Lihat SEMUA iklan pesaing secara LEGAL. <strong>GRATIS, tidak perlu login.</strong></p>
+      </div>
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">2. TikTok Creative Center</p>
+        <p class="text-redup">Lihat iklan-iklan yang sedang viral di TikTok berdasarkan kategori & negara.</p>
+      </div>
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">3. Google Keyword Planner</p>
+        <p class="text-redup">Cari tahu apa yang orang ketik di Google saat mencari produk sejenis.</p>
+      </div>
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">4. Toko Online Pesaing</p>
+        <p class="text-redup">Buka Shopee/Tokopedia/website pesaing, baca deskripsi & yang paling penting: <strong>BAGIAN REVIEW KONSUMEN</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="text-xl font-bold mb-4">🔍 Langkah demi Langkah Riset</h3>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 1: Intip Semua Iklan Pesaing di Meta Ad Library</p>
+      <div class="tool-box"><strong>Tools:</strong> Meta Ad Library → <span class="code-inline">facebook.com/ads/library</span></div>
+      <p class="text-sm"><strong>Cara pakai:</strong></p>
+      <ol class="list-decimal pl-5 text-sm space-y-1">
+        <li>Buka website di atas</li>
+        <li><strong>Country:</strong> pilih <strong>Indonesia</strong></li>
+        <li><strong>Ad Category:</strong> pilih <strong>All Ads</strong></li>
+        <li>Kotak pencarian: ketik <strong>nama pesaing</strong> (contoh: Somethinc, Skintific, atau nama toko online pesaing)</li>
+        <li>Klik nama pesaing yang muncul</li>
+      </ol>
+      <div class="example-box mt-3">
+        <p class="font-bold text-sm" style="color:#92400e">📌 APA YANG HARUS KAMU CATAT KE EXCEL:</p>
+        <ul class="text-sm space-y-1">
+          <li>• Iklan mana yang <strong>sudah tayang PALING LAMA</strong>? (aturan emas: > 1 bulan tayang = PASTI iklan itu ngasih hasil buat mereka)</li>
+          <li>• <strong>3 detik pertama</strong> videonya menampilkan apa? (wajah orang? produk? tulisan besar masalah?)</li>
+          <li>• <strong>Angle apa yang dipakai?</strong> (testimoni? banding? edukasi? bukti? penawaran khusus?)</li>
+          <li>• <strong>Apa penawaran utamanya?</strong> (gratis ongkir? bonus? diskon? garansi uang kembali?)</li>
+          <li>• Buka bagian <strong>"Lihat detail"</strong> → baca <strong>komentar-komentar</strong> di iklan mereka. Apa yang orang tanya? Apa yang orang keluhkan? Apa yang orang sukai?</li>
+        </ul>
+      </div>
+      <div class="screenshot-hint mt-3">
+        💡 TIPS: Untuk setiap pesaing utama, catat minimal 5 iklan terbaik mereka. Setelah 3 pesaing, kamu akan punya 15 iklan referensi emas.
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 2: Tambang Emas di Review Konsumen Pesaing</p>
+      <div class="tool-box"><strong>Tools:</strong> Shopee / Tokopedia / Website pesaing</div>
+      <p class="text-sm"><strong>Cara:</strong></p>
+      <ol class="list-decimal pl-5 text-sm space-y-1">
+        <li>Buka toko pesaing di marketplace</li>
+        <li>Masuk ke produk terlaris mereka</li>
+        <li>Scroll ke bagian <strong>Ulasan</strong></li>
+        <li>Fokus baca ulasan <strong>BINTANG 1 & 2</strong> (keluhan) dan <strong>BINTANG 5</strong> (pujian)</li>
+      </ol>
+      <div class="example-box mt-3">
+        <p class="font-bold text-sm" style="color:#92400e">📌 CONTOH TEMUAN YANG SANGAT BERHARGA:</p>
+        <p class="text-sm">
+          Dari baca 50 ulasan bintang 1 di pesaing skincare, kamu menemukan pola:
+          <em>"Pengiriman lambat banget", "Kemasan bocor pas sampai", "Tidak cocok buat kulit berminyak"</em>.
+          <br><br>
+          <strong>Ini adalah senjata kamu!</strong> Di iklan kamu nanti, kamu bisa katakan:
+          <em>"Kami tahu banyak produk skincare pengiriman lambat & kemasan bocor. Karena itu kami pakai kemasan bubble wrap 3 lapis & kirim setiap hari Senin-Sabtu."</em>
+          Orang yang pernah kecewa dengan pesaing akan langsung merasa: <strong>"Ini yang saya cari!"</strong>
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 3: Riset Kata Kunci di Google</p>
+      <div class="tool-box"><strong>Tools:</strong> Google Keyword Planner</div>
+      <p class="text-sm"><strong>Cara pakai:</strong></p>
+      <ol class="list-decimal pl-5 text-sm space-y-1">
+        <li>Buka <span class="code-inline">ads.google.com</span> → masuk ke akun Google Ads</li>
+        <li>Menu <strong>Tools & Settings</strong> (ikon kunci inggris) → <strong>Keyword Planner</strong></li>
+        <li>Pilih <strong>"Discover new keywords"</strong></li>
+        <li>Masukkan 3–5 kata kunci dasar (contoh: "skincare jerawat remaja", "sabun jerawat", "penghilang bekas jerawat")</li>
+        <li>Klik <strong>"Get results"</strong></li>
+      </ol>
+      <div class="example-box mt-3">
+        <p class="font-bold text-sm" style="color:#92400e">📌 YANG DICARI:</p>
+        <ul class="text-sm space-y-1">
+          <li>• <strong>Kata kunci dengan volume 100–1.000 pencarian/bulan</strong> — tidak terlalu sepi, tidak terlalu ramai saingan</li>
+          <li>• <strong>Kata kunci "Long Tail"</strong> — lebih spesifik, contoh: "skincare aman buat jerawat meradang" lebih berharga daripada cuma "skincare"</li>
+          <li>• Kelompokkan menjadi 3: <strong>High Intent</strong> (ada kata: beli, harga, jual → prioritas utama Google Ads), <strong>Informational</strong> (cara, apa, kenapa → buat konten), <strong>Negatif</strong> (gratis, pdf, download → masukkan ke daftar kata kunci yang DIBLOKIR)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 4: Rangkum Semua Jadi "Peta Perang"</p>
+      <p class="text-sm">Setelah semua data terkumpul, rangkum menjadi 3 hal ini:</p>
+      <div class="step-box mt-2">
+        <p class="font-bold">1. DAFTAR KEKUATAN PESAING</p>
+        <p class="text-sm">Apa yang mereka lakukan dengan sangat baik? Angle apa yang terbukti berhasil? Ini yang harus kita setidaknya samakan atau cari celahnya.</p>
+      </div>
+      <div class="step-box">
+        <p class="font-bold">2. DAFTAR KELEMAHAN PESAING (CELAH KITA)</p>
+        <p class="text-sm">Apa yang sering dikeluhkan konsumen tentang mereka? Ini adalah <strong>senjata utama iklan kita</strong> untuk membedakan diri.</p>
+      </div>
+      <div class="step-box">
+        <p class="font-bold">3. DAFTAR PERTANYAAN YANG SERING DIAJUKAN KONSUMEN</p>
+        <p class="text-sm">Setiap pertanyaan = topik iklan. Kalau banyak orang tanya "aman buat kulit sensitif?", maka buatkan iklan yang secara khusus menjawab pertanyaan itu.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- BAGIAN 3 : SETUP & PELUNCURAN SUPER DETAIL -->
+<section class="max-w-5xl mx-auto px-4 py-16">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="num-badge">3</div>
+    <h2 class="text-2xl font-bold">Bagian C · Tahap 3 Setup & Peluncuran — Super Detail</h2>
+  </div>
+  <p class="text-redup mb-6 text-sm">
+    Ini bagian yang paling ditunggu pemula. Saya jelaskan sampai ke: <strong>tools apa, klik dimana, isikan angka berapa, dan contoh kampanye nyata</strong>.
+  </p>
+
+  <div class="phase-card p-6 mb-6">
+    <h3 class="text-lg font-bold mb-4">🛠️ Tools yang Dibutuhkan untuk Setup</h3>
+    <div class="grid md:grid-cols-2 gap-4 text-sm">
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">1. Meta Events Manager</p>
+        <p class="text-redup">Untuk membuat & mengelola Pixel.</p>
+      </div>
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">2. Google Tag Manager (GTM)</p>
+        <p class="text-redup">Untuk memasang Pixel & semua kode tracking tanpa minta bantuan developer.</p>
+      </div>
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">3. Google Analytics 4 (GA4)</p>
+        <p class="text-redup">Untuk memantau data pengunjung website dari sisi lain.</p>
+      </div>
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">4. Meta Ads Manager</p>
+        <p class="text-redup">Tempat kita membuat kampanye iklan.</p>
+      </div>
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">5. CapCut / Canva</p>
+        <p class="text-redup">Untuk membuat materi iklan (gambar & video).</p>
+      </div>
+      <div class="p-4 border border-[color:var(--border)] rounded-xl">
+        <p class="font-bold text-brand-600 mb-1">6. Excel v5 Kita</p>
+        <p class="text-redup">Untuk mencatat semua settingan & rencana.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="text-xl font-bold mb-4">🚀 Langkah demi Langkah Setup & Peluncuran</h3>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 1: Buat & Pasang Meta Pixel (Tracking yang Benar)</p>
+      <div class="tool-box"><strong>Tools:</strong> Meta Events Manager + Google Tag Manager</div>
+      <p class="text-sm"><strong>Cara langkah demi langkah:</strong></p>
+      <ol class="list-decimal pl-5 text-sm space-y-1">
+        <li>Buka <span class="code-inline">business.facebook.com</span> → menu <strong>Events Manager</strong></li>
+        <li>Klik <strong>"Connect Data Sources"</strong> → pilih <strong>Web</strong> → <strong>Get Started</strong></li>
+        <li>Pilih <strong>"Meta Pixel"</strong> → <strong>Connect</strong></li>
+        <li>Beri nama Pixel (contoh: "Pixel Toko Skincare Klien A") → masukkan URL website → <strong>Continue</strong></li>
+        <li>Pilih cara instalasi: <strong>"Use a partner integration"</strong> → cari & pilih <strong>"Google Tag Manager"</strong></li>
+        <li>Ikuti instruksi di layar untuk menghubungkan ke akun GTM kamu</li>
+        <li>Di GTM, pastikan tag Pixel terpasang dengan trigger <strong>All Pages</strong></li>
+        <li><strong>PENTING:</strong> Tambahkan juga event khusus: <strong>AddToCart</strong> (saat orang klik tambah keranjang) & <strong>Purchase</strong> (saat orang selesai bayar). Kalau tidak bisa sendiri, minta tolong orang teknis atau gunakan plugin khusus (WordPress ada banyak plugin Pixel gratis).</li>
+        <li>Setelah selesai, klik <strong>Preview</strong> di GTM → buka website → cek dengan <strong>Pixel Helper</strong> → pastikan muncul hijau & event <strong>PageView</strong> tercatat</li>
+        <li>Kalau semua oke, klik <strong>Submit</strong> → <strong>Publish</strong> di GTM. Pixel kamu sekarang LIVE!</li>
+      </ol>
+      <div class="warning-box mt-2">
+        <p class="text-sm">
+          ⚠️ <strong>UNTUK PEMULA:</strong> Memasang event khusus (Purchase) kadang butuh bantuan teknis. Kalau kamu bingung,
+          <strong>setidaknya pastikan Pixel dasar (PageView) terpasang dulu</strong>, lalu minta bantuan temen yang ngerti website atau bayar freelancer 50–100 ribu untuk memasang event yang lengkap.
+          <strong>JANGAN buat iklan kalau tracking belum benar.</strong> Kamu akan terbang buta.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 2: Siapkan Materi Iklan (Kreatif) Berdasarkan Riset</p>
+      <div class="tool-box"><strong>Tools:</strong> CapCut / Canva + hasil riset kita tadi</div>
+      <p class="text-sm"><strong>Prinsip:</strong> Jangan bikin cuma 1 iklan. Bikin <strong>minimal 5 iklan dengan angle BERBEDA-BEDA</strong> berdasarkan hasil riset:</p>
+      <div class="example-box mt-2">
+        <p class="font-bold text-sm" style="color:#92400e">📌 CONTOH UNTUK KLIEN SKINCARE KITA:</p>
+        <ul class="text-sm space-y-1">
+          <li>• <strong>Iklan 1 (Angle Testimoni):</strong> 3 detik pertama tunjukkan foto wajah remaja yang dulu jerawat → sekarang bersih. Dia bicara 1 kalimat: "Saya sudah coba 5 produk, baru ini yang benar-benar bekerja".</li>
+          <li>• <strong>Iklan 2 (Angle Masalah):</strong> Teks besar di video: "Kamu capek jerawat balik lagi setiap mau pesta?". Lalu tunjukkan produk sebagai solusi.</li>
+          <li>• <strong>Iklan 3 (Angle Edukasi):</strong> "3 kesalahan cuci muka yang bikin jerawat tambah parah". Di poin ke-3, perkenalkan produk sebagai solusi.</li>
+          <li>• <strong>Iklan 4 (Angle Jawab Keluhan Pesaing):</strong> "Banyak produk skincare pengiriman lambat & kemasan bocor? Kami kirim tiap hari, bubble wrap 3 lapis, garansi ganti baru kalau rusak sampai".</li>
+          <li>• <strong>Iklan 5 (Angle Bukti):</strong> Kompilasi 10 foto sebelum-sesudah pelanggan dengan cepat, backsound semangat.</li>
+        </ul>
+      </div>
+      <div class="screenshot-hint mt-3">
+        💡 TIPS PEMULA: Untuk masing-masing iklan, buat <strong>versi video 9:16 (vertikal)</strong> — ini format terbaik untuk Reels & Stories saat ini.
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 3: Bangun Struktur Kampanye yang Rapi</p>
+      <div class="tool-box"><strong>Tools:</strong> Meta Ads Manager</div>
+      <p class="text-sm"><strong>Struktur standar yang saya pakai untuk pemula:</strong></p>
+      <div class="bg-slate-50 rounded-lg p-4 text-sm font-mono leading-8">
+        📁 KAMPANYE 1: <strong>[PROSPEK] Skincare Remaja · Anggaran Harian Rp200rb</strong><br>
+        <span class="ml-4">📂 Ad Set 1: <strong>Minat Pesaing A & B</strong> (target orang yang suka halaman pesaing)</span><br>
+        <span class="ml-8">→ Iklan 1 (Testimoni)</span><br>
+        <span class="ml-8">→ Iklan 2 (Masalah)</span><br>
+        <span class="ml-8">→ Iklan 3 (Edukasi)</span><br>
+        <span class="ml-4">📂 Ad Set 2: <strong>Minat Masalah (Jerawat, Skincare)</strong></span><br>
+        <span class="ml-8">→ Iklan 1 (Testimoni)</span><br>
+        <span class="ml-8">→ Iklan 4 (Jawab keluhan)</span><br>
+        <span class="ml-8">→ Iklan 5 (Bukti)</span><br>
+        <br>
+        📁 KAMPANYE 2: <strong>[RETARGET] View Content 7 Hari · Anggaran Rp50rb</strong><br>
+        <span class="ml-4">📂 Ad Set 1: <strong>Orang yang lihat produk tapi belum beli</strong></span><br>
+        <span class="ml-8">→ Iklan penawaran khusus</span>
+      </div>
+
+      <p class="text-sm mt-4"><strong>Cara membuatnya langkah demi langkah:</strong></p>
+      <ol class="list-decimal pl-5 text-sm space-y-1">
+        <li>Buka Ads Manager → klik tombol hijau <strong>"Create"</strong></li>
+        <li>Pilih Objective: <strong>"Sales"</strong> (karena kita mau jualan) → <strong>Next</strong></li>
+        <li><strong>Campaign Name:</strong> beri nama jelas seperti format di atas</li>
+        <li>Di bagian <strong>Campaign Budget Optimization</strong>: untuk pemula, <strong>MATIKAN saja dulu</strong>. Kita atur budget di tingkat Ad Set supaya lebih mudah dikontrol.</li>
+        <li><strong>Next</strong> → masuk ke Ad Set</li>
+        <li><strong>Ad Set Name:</strong> nama jelas targetnya apa</li>
+        <li><strong>Conversion Event:</strong> pilih <strong>Purchase</strong> (kalau data Purchase masih sedikit, pilih AddToCart dulu)</li>
+        <li><strong>Budget & Schedule:</strong> pilih <strong>Daily Budget</strong>. Isi sesuai rumus: <strong>3 × target CPA</strong>. Contoh: target 1 order biayanya Rp60rb → isi <strong>Rp180.000 – Rp200.000</strong>. Jadwalkan <strong>Run indefinitely</strong>.</li>
+        <li><strong>Audience:</strong>
+          <ul class="list-disc pl-5 mt-1">
+            <li>Location: Indonesia (atau kota tertentu kalau produknya lokal)</li>
+            <li>Age: sesuai target (contoh: 14–25 tahun)</li>
+            <li>Gender: Wanita</li>
+            <li><strong>Detailed Targeting:</strong> ini bagian penting! Klik <strong>"Browse"</strong> atau ketik minat. Contoh: ketik "Somethinc", "Skintific", "Jerawat", "Perawatan kulit wajah". <strong>Ukuran audiens ideal untuk pemula: 500.000 – 1.500.000 orang</strong>. Terlalu kecil = algoritma susah belajar. Terlalu besar = boros.</li>
+          </ul>
+        </li>
+        <li><strong>Placement:</strong> untuk pemula, pilih <strong>"Advantage+ placements"</strong> dulu. Biarkan Meta mencarikan tempat terbaik. Nanti setelah ada data, kita bisa matikan yang bocor.</li>
+        <li><strong>Next</strong> → masuk ke Ad</li>
+        <li><strong>Identity:</strong> pilih Halaman FB & akun IG klien</li>
+        <li><strong>Ad Setup:</strong> pilih <strong>"Single Image or Video"</strong></li>
+        <li><strong>Ad Creative:</strong> upload video/gambar iklan yang sudah kita buat tadi</li>
+        <li><strong>Primary Text:</strong> tulis copy iklan (masalah → solusi → bukti → ajakan). Contoh: "Capek jerawat balik lagi? 😩 Sudah coba 5 produk belum ada yang cocok? Coba ini. 1000+ remaja sudah buktikan. Klik tombol di bawah 👇"</li>
+        <li><strong>Headline:</strong> singkat & jelas. Contoh: "Solusi Jerawat Remaja Terbukti"</li>
+        <li><strong>Call to Action:</strong> pilih yang sesuai. Contoh: <strong>"Shop Now"</strong> atau <strong>"Send Message"</strong></li>
+        <li><strong>Destination:</strong> masukkan link website / link produk / link WhatsApp</li>
+        <li>Ulangi proses buat Ad Set ke-2 dan Ad-Ad lainnya sesuai struktur di atas</li>
+        <li>Setelah semua siap, klik <strong>"Publish"</strong> 🚀</li>
+      </ol>
+
+      <div class="warning-box mt-3">
+        <p class="text-sm">
+          ⚠️ <strong>JANJI PADA DIRI SENDIRI SETELAH PUBLISH:</strong>
+          <strong>JANGAN membuka Ads Manager tiap jam.</strong>
+          <strong>JANGAN mengubah apapun dalam 7 hari pertama.</strong>
+          Algoritma butuh waktu untuk belajar siapa orang yang cocok. Kalau kamu ganggu tiap jam, dia tidak akan pernah selesai belajar.
+          Biarkan berjalan dulu. Cukup cek 1× sehari di jam yang sama.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="font-bold mb-2">Langkah 4: Catat Semua Settingan ke Excel</p>
+      <div class="tool-box"><strong>Tools:</strong> Excel v5 kita</div>
+      <p class="text-sm">Setelah selesai publish, catat semua hal penting ke sheet <strong>🧪 EKSPERIMEN A-B TEST</strong> & <strong>🎬 DATABASE KREATIF</strong>:</p>
+      <ul class="list-disc pl-5 text-sm space-y-1">
+        <li>Tanggal peluncuran</li>
+        <li>Nama kampanye & Ad Set</li>
+        <li>Target audiens yang dipakai</li>
+        <li>Budget harian</li>
+        <li>Daftar iklan & angle masing-masing</li>
+        <li>Hipotesis kamu: "Saya berharap iklan angle testimoni akan memberikan CTR di atas 2% karena terbukti berhasil di pesaing"</li>
+      </ul>
+      <div class="example-box mt-2">
+        <p class="text-sm">Ini sangat penting. 3 bulan kemudian kamu akan lupa kenapa kamu buat settingan itu.
+        Catatan yang rapi = aset paling berharga setelah kamu berpengalaman nanti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RINGKASAN PERJALANAN PEMULA -->
+<section class="bg-white border-y border-[color:var(--border)] py-16">
+<div class="max-w-5xl mx-auto px-4">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="num-badge">🎯</div>
+    <h2 class="text-2xl font-bold">Ringkasan Perjalanan Kamu: Pemula → Mahir</h2>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="phase-card p-5">
+      <p class="tag mb-3" style="background:var(--accent-soft);color:var(--accent)">LEVEL 1 · PEMULA (0–3 BULAN)</p>
+      <p class="font-bold mb-2">Fokus Utama:</p>
+      <ul class="text-sm space-y-1">
+        <li>✅ Paham istilah dasar & cara baca data</li>
+        <li>✅ Bisa audit akun sederhana</li>
+        <li>✅ Bisa riset pesaing di Ad Library</li>
+        <li>✅ Bisa pasang Pixel dasar</li>
+        <li>✅ Bisa buat 1 kampanye Sales sederhana</li>
+        <li>✅ Bisa bikin 3–5 variasi kreatif</li>
+        <li>✅ Disiplin cek iklan 1× sehari</li>
+      </ul>
+      <p class="text-xs text-redup mt-3">Target: Berhasil dapatkan 1 klien pertama atau hasil positif di akun sendiri</p>
+    </div>
+
+    <div class="phase-card p-5">
+      <p class="tag mb-3" style="background:var(--accent2-soft);color:var(--accent2)">LEVEL 2 · MENENGAH (3–9 BULAN)</p>
+      <p class="font-bold mb-2">Fokus Utama:</p>
+      <ul class="text-sm space-y-1">
+        <li>✅ Bisa diagnosa masalah & perbaiki</li>
+        <li>✅ Mengerti A/B testing yang benar</li>
+        <li>✅ Bisa kelola 3–5 klien bersamaan</li>
+        <li>✅ Bisa buat laporan yang enak dibaca klien</li>
+        <li>✅ Mulai pakai AI sebagai asisten</li>
+        <li>✅ Paham Lookalike & Custom Audience</li>
+        <li>✅ Bisa menangani krisis algoritma</li>
+      </ul>
+      <p class="text-xs text-redup mt-3">Target: Fee per klien naik 2–3× lipat, klien perpanjang kontrak</p>
+    </div>
+
+    <div class="phase-card p-5">
+      <p class="tag mb-3" style="background:#dcfce7;color:#166534">LEVEL 3 · MAHIR (9 BULAN +)</p>
+      <p class="font-bold mb-2">Fokus Utama:</p>
+      <ul class="text-sm space-y-1">
+        <li>✅ Bisa buat strategi skala besar (ratusan juta/bulan)</li>
+        <li>✅ Menguasai multi-platform (Meta + Google + TikTok)</li>
+        <li>✅ Bisa melatih tim / asisten</li>
+        <li>✅ Punya sistem & SOP yang baku</li>
+        <li>✅ Bisa menangani klien enterprise</li>
+        <li>✅ Jadi konsultan yang dibayar mahal karena strateginya</li>
+        <li>✅ Bangun agensi atau produk sendiri</li>
+      </ul>
+      <p class="text-xs text-redup mt-3">Target: Punya kebebasan waktu & finansial yang sesungguhnya</p>
+    </div>
+  </div>
+
+  <div class="case-box mt-8">
+    <p class="font-semibold" style="color:var(--accent)">💡 Pesan Penutup Bagian Ini:</p>
+    <p class="text-sm mt-2" style="line-height:1.8">
+      Jangan terburu-buru ingin jadi mahir dalam sebulan. Setiap level butuh waktu & jam terbang.
+      Yang penting bukan seberapa cepat kamu menghafal tombol, tapi <strong>seberapa cepat kamu belajar dari kesalahan & membangun sistem yang rapi</strong>.
+      Dengan panduan detail ini, kamu sudah punya peta jalan yang jelas.
+      Sekarang tutup halaman ini, buka Ads Manager, dan mulai praktek satu langkah demi satu langkah.
+      <strong>Teori sebanyak apapun tidak akan menggantikan satu hari pengalaman nyata.</strong>
+      Sampai ketemu di level mahir! 🚀
+    </p>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-white border-t border-[color:var(--border)] py-10">
+  <div class="max-w-5xl mx-auto px-4 text-center">
+    <p class="font-bold text-lg mb-2">🔍 Panduan Detail Audit, Riset & Setup untuk Pemula</p>
+    <p class="text-sm text-redup mb-4">Bagian dari sistem lengkap Ads Specialist: Teori Kuat + Praktek Nyata + AI sebagai Pengganda</p>
+    <p class="text-xs text-redup">Selamat berlatih, dan sampai ketemu di level selanjutnya! 🚀</p>
+  </div>
+</footer>
+
+</div> <!-- END OF MAIN CONTENT -->
+
+<script>
+  // Daftar 500 password yang diizinkan
+  const validPasswords = [
+    "A1B2C3", "X9Y8Z7", "M4N5P6", "Q1W2E3", "R4T5Y6", "U7I8O9", "P0A1S2", "D3F4G5", "H6J7K8", "L9Z0X1",
+    "C2V3B4", "N5M6Q7", "W8E9R0", "T1Y2U3", "I4O5P6", "A7S8D9", "F0G1H2", "J3K4L5", "Z6X7C8", "V9B0N1",
+    "M2Q3W4", "E5R6T7", "Y8U9I0", "O1P2A3", "S4D5F6", "G7H8J9", "K0L1Z2", "X3C4V5", "B6N7M8", "Q9W0E1",
+    "R2T3Y4", "U5I6O7", "P8A9S0", "D1F2G3", "H4J5K6", "L7Z8X9", "C0V1B2", "N3M4Q5", "W6E7R8", "T9Y0U1",
+    "I2O3P4", "A5S6D7", "F8G9H0", "J1K2L3", "Z4X5C6", "V7B8N9", "M0Q1W2", "E3R4T5", "Y6U7I8", "O9P0A1",
+    "S2D3F4", "G5H6J7", "K8L9Z0", "X1C2V3", "B4N5M6", "Q7W8E9", "R0T1Y2", "U3I4O5", "P6A7S8", "D9F0G1",
+    "H2J3K4", "L5Z6X7", "C8V9B0", "N1M2Q3", "W4E5R6", "T7Y8U9", "I0O1P2", "A3S4D5", "F6G7H8", "J9K0L1",
+    "Z2X3C4", "V5B6N7", "M8Q9W0", "E1R2T3", "Y4U5I6", "O7P8A9", "S0D1F2", "G3H4J5", "K6L7Z8", "X9C0V1",
+    "B2N3M4", "Q5W6E7", "R8T9Y0", "U1I2O3", "P4A5S6", "D7F8G9", "H0J1K2", "L3Z4X5", "C6V7B8", "N9M0Q1",
+    "W2E3R4", "T5Y6U7", "I8O9P0", "A1S2D3", "F4G5H6", "J7K8L9", "Z0X1C2", "V3B4N5", "M6Q7W8", "E9R0T1",
+    "Y2U3I4", "O5P6A7", "S8D9F0", "G1H2J3", "K4L5Z6", "X7C8V9", "B0N1M2", "Q3W4E5", "R6T7Y8", "U9I0O1",
+    "P2A3S4", "D5F6G7", "H8J9K0", "L1Z2X3", "C4V5B6", "N7M8Q9", "W0E1R2", "T3Y4U5", "I6O7P8", "A9S0D1",
+    "F2G3H4", "J5K6L7", "Z8X9C0", "V1B2N3", "M4Q5W6", "E7R8T9", "Y0U1I2", "O3P4A5", "S6D7F8", "G9H0J1",
+    "K2L3Z4", "X5C6V7", "B8N9M0", "Q1W2E3", "R4T5Y6", "U7I8O9", "P0A1S2", "D3F4G5", "H6J7K8", "L9Z0X1",
+    "C2V3B4", "N5M6Q7", "W8E9R0", "T1Y2U3", "I4O5P6", "A7S8D9", "F0G1H2", "J3K4L5", "Z6X7C8", "V9B0N1",
+    "M2Q3W4", "E5R6T7", "Y8U9I0", "O1P2A3", "S4D5F6", "G7H8J9", "K0L1Z2", "X3C4V5", "B6N7M8", "Q9W0E1",
+    "R2T3Y4", "U5I6O7", "P8A9S0", "D1F2G3", "H4J5K6", "L7Z8X9", "C0V1B2", "N3M4Q5", "W6E7R8", "T9Y0U1",
+    "I2O3P4", "A5S6D7", "F8G9H0", "J1K2L3", "Z4X5C6", "V7B8N9", "M0Q1W2", "E3R4T5", "Y6U7I8", "O9P0A1",
+    "S2D3F4", "G5H6J7", "K8L9Z0", "X1C2V3", "B4N5M6", "Q7W8E9", "R0T1Y2", "U3I4O5", "P6A7S8", "D9F0G1",
+    "H2J3K4", "L5Z6X7", "C8V9B0", "N1M2Q3", "W4E5R6", "T7Y8U9", "I0O1P2", "A3S4D5", "F6G7H8", "J9K0L1",
+    "Z2X3C4", "V5B6N7", "M8Q9W0", "E1R2T3", "Y4U5I6", "O7P8A9", "S0D1F2", "G3H4J5", "K6L7Z8", "X9C0V1",
+    "B2N3M4", "Q5W6E7", "R8T9Y0", "U1I2O3", "P4A5S6", "D7F8G9", "H0J1K2", "L3Z4X5", "C6V7B8", "N9M0Q1",
+    "W2E3R4", "T5Y6U7", "I8O9P0", "A1S2D3", "F4G5H6", "J7K8L9", "Z0X1C2", "V3B4N5", "M6Q7W8", "E9R0T1",
+    "Y2U3I4", "O5P6A7", "S8D9F0", "G1H2J3", "K4L5Z6", "X7C8V9", "B0N1M2", "Q3W4E5", "R6T7Y8", "U9I0O1",
+    "P2A3S4", "D5F6G7", "H8J9K0", "L1Z2X3", "C4V5B6", "N7M8Q9", "W0E1R2", "T3Y4U5", "I6O7P8", "A9S0D1",
+    "F2G3H4", "J5K6L7", "Z8X9C0", "V1B2N3", "M4Q5W6", "E7R8T9", "Y0U1I2", "O3P4A5", "S6D7F8", "G9H0J1",
+    "K2L3Z4", "X5C6V7", "B8N9M0", "Q1W2E3", "R4T5Y6", "U7I8O9", "P0A1S2", "D3F4G5", "H6J7K8", "L9Z0X1",
+    "C2V3B4", "N5M6Q7", "W8E9R0", "T1Y2U3", "I4O5P6", "A7S8D9", "F0G1H2", "J3K4L5", "Z6X7C8", "V9B0N1",
+    "M2Q3W4", "E5R6T7", "Y8U9I0", "O1P2A3", "S4D5F6", "G7H8J9", "K0L1Z2", "X3C4V5", "B6N7M8", "Q9W0E1",
+    "R2T3Y4", "U5I6O7", "P8A9S0", "D1F2G3", "H4J5K6", "L7Z8X9", "C0V1B2", "N3M4Q5", "W6E7R8", "T9Y0U1",
+    "I2O3P4", "A5S6D7", "F8G9H0", "J1K2L3", "Z4X5C6", "V7B8N9", "M0Q1W2", "E3R4T5", "Y6U7I8", "O9P0A1",
+    "S2D3F4", "G5H6J7", "K8L9Z0", "X1C2V3", "B4N5M6", "Q7W8E9", "R0T1Y2", "U3I4O5", "P6A7S8", "D9F0G1",
+    "H2J3K4", "L5Z6X7", "C8V9B0", "N1M2Q3", "W4E5R6", "T7Y8U9", "I0O1P2", "A3S4D5", "F6G7H8", "J9K0L1",
+    "Z2X3C4", "V5B6N7", "M8Q9W0", "E1R2T3", "Y4U5I6", "O7P8A9", "S0D1F2", "G3H4J5", "K6L7Z8", "X9C0V1",
+    "B2N3M4", "Q5W6E7", "R8T9Y0", "U1I2O3", "P4A5S6", "D7F8G9", "H0J1K2", "L3Z4X5", "C6V7B8", "N9M0Q1",
+    "W2E3R4", "T5Y6U7", "I8O9P0", "A1S2D3", "F4G5H6", "J7K8L9", "Z0X1C2", "V3B4N5", "M6Q7W8", "E9R0T1",
+    "Y2U3I4", "O5P6A7", "S8D9F0", "G1H2J3", "K4L5Z6", "X7C8V9", "B0N1M2", "Q3W4E5", "R6T7Y8", "U9I0O1",
+    "P2A3S4", "D5F6G7", "H8J9K0", "L1Z2X3", "C4V5B6", "N7M8Q9", "W0E1R2", "T3Y4U5", "I6O7P8", "A9S0D1",
+    "F2G3H4", "J5K6L7", "Z8X9C0", "V1B2N3", "M4Q5W6", "E7R8T9", "Y0U1I2", "O3P4A5", "S6D7F8", "G9H0J1",
+    "K2L3Z4", "X5C6V7", "B8N9M0", "Q1W2E3", "R4T5Y6", "U7I8O9", "P0A1S2", "D3F4G5", "H6J7K8", "L9Z0X1",
+    "C2V3B4", "N5M6Q7", "W8E9R0", "T1Y2U3", "I4O5P6", "A7S8D9", "F0G1H2", "J3K4L5", "Z6X7C8", "V9B0N1",
+    "M2Q3W4", "E5R6T7", "Y8U9I0", "O1P2A3", "S4D5F6", "G7H8J9", "K0L1Z2", "X3C4V5", "B6N7M8", "Q9W0E1",
+    "R2T3Y4", "U5I6O7", "P8A9S0", "D1F2G3", "H4J5K6", "L7Z8X9", "C0V1B2", "N3M4Q5", "W6E7R8", "T9Y0U1",
+    "I2O3P4", "A5S6D7", "F8G9H0", "J1K2L3", "Z4X5C6", "V7B8N9", "M0Q1W2", "E3R4T5", "Y6U7I8", "O9P0A1",
+    "S2D3F4", "G5H6J7", "K8L9Z0", "X1C2V3", "B4N5M6", "Q7W8E9", "R0T1Y2", "U3I4O5", "P6A7S8", "D9F0G1",
+    "H2J3K4", "L5Z6X7", "C8V9B0", "N1M2Q3", "W4E5R6", "T7Y8U9", "I0O1P2", "A3S4D5", "F6G7H8", "J9K0L1",
+    "Z2X3C4", "V5B6N7", "M8Q9W0", "E1R2T3", "Y4U5I6", "O7P8A9", "S0D1F2", "G3H4J5", "K6L7Z8", "X9C0V1",
+    "B2N3M4", "Q5W6E7", "R8T9Y0", "U1I2O3", "P4A5S6", "D7F8G9", "H0J1K2", "L3Z4X5", "C6V7B8", "N9M0Q1",
+    "W2E3R4", "T5Y6U7", "I8O9P0", "A1S2D3", "F4G5H6", "J7K8L9", "Z0X1C2", "V3B4N5", "M6Q7W8", "E9R0T1",
+    "Y2U3I4", "O5P6A7", "S8D9F0", "G1H2J3", "K4L5Z6", "X7C8V9", "B0N1M2", "Q3W4E5", "R6T7Y8", "U9I0O1",
+    "P2A3S4", "D5F6G7", "H8J9K0", "L1Z2X3", "C4V5B6", "N7M8Q9", "W0E1R2", "T3Y4U5", "I6O7P8", "A9S0D1",
+    "F2G3H4", "J5K6L7", "Z8X9C0", "V1B2N3", "M4Q5W6", "E7R8T9", "Y0U1I2", "O3P4A5", "S6D7F8", "G9H0J1",
+    "K2L3Z4", "X5C6V7", "B8N9M0"
+  ];
+
+  window.onload = function() {
+    // Cek sessionStorage, apakah user sudah memasukkan password yang benar di sesi ini
+    if (sessionStorage.getItem('isAuthorized') === 'true') {
+      document.getElementById('login-overlay').style.display = 'none';
+      document.getElementById('main-content').style.display = 'block';
+    }
+  };
+
+  function checkPassword() {
+    const input = document.getElementById('password-input').value.toUpperCase();
+    const errorMsg = document.getElementById('error-msg');
+    
+    if (validPasswords.includes(input)) {
+      // Simpan otorisasi ke sessionStorage (akan hilang saat tab ditutup)
+      sessionStorage.setItem('isAuthorized', 'true');
+      
+      // Sembunyikan login, tampilkan konten utama
+      document.getElementById('login-overlay').style.display = 'none';
+      document.getElementById('main-content').style.display = 'block';
+      errorMsg.style.display = 'none';
+    } else {
+      // Tampilkan pesan error
+      errorMsg.style.display = 'block';
+      
+      // Efek getar sederhana saat salah
+      const loginBox = document.querySelector('.max-w-md');
+      loginBox.style.transform = 'translateX(-10px)';
+      setTimeout(() => loginBox.style.transform = 'translateX(10px)', 50);
+      setTimeout(() => loginBox.style.transform = 'translateX(-10px)', 100);
+      setTimeout(() => loginBox.style.transform = 'translateX(10px)', 150);
+      setTimeout(() => loginBox.style.transform = 'translateX(0)', 200);
+    }
+  }
+
+  // Dukungan tombol Enter
+  document.getElementById('password-input').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+      checkPassword();
+    }
+  });
+</script>
+</body>
+</html>
